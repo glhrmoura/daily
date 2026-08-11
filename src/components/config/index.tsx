@@ -1,8 +1,8 @@
 import { useRef, useState, type ChangeEvent } from 'react';
-import { Download, Upload } from 'lucide-react';
+import { Download, Moon, Sun, Upload } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
-import type { AppLanguage } from '@/lib/settings';
+import type { AppLanguage, AppTheme } from '@/lib/settings';
 import type { DailyStore } from '@/lib/storage';
 import type { EncryptedBackupEnvelope } from '@/lib/backup';
 import {
@@ -28,8 +28,10 @@ import { PRIMARY_COLORS } from './constants';
 type Props = {
   primary: string;
   language: AppLanguage;
+  theme: AppTheme;
   onPrimaryChange: (primary: string) => void;
   onLanguageChange: (language: AppLanguage) => void;
+  onThemeChange: (theme: AppTheme) => void;
   getStore: () => DailyStore;
   onImportStore: (store: DailyStore) => void;
 };
@@ -40,11 +42,18 @@ const LANGUAGES: { value: AppLanguage; labelKey: 'langPt' | 'langEn' | 'langEs' 
   { value: 'es-ES', labelKey: 'langEs' },
 ];
 
+const THEMES: { value: AppTheme; labelKey: 'themeDark' | 'themeLight'; icon: typeof Moon }[] = [
+  { value: 'dark', labelKey: 'themeDark', icon: Moon },
+  { value: 'light', labelKey: 'themeLight', icon: Sun },
+];
+
 export function ConfigPage({
   primary,
   language,
+  theme,
   onPrimaryChange,
   onLanguageChange,
+  onThemeChange,
   getStore,
   onImportStore,
 }: Props) {
@@ -132,6 +141,35 @@ export function ConfigPage({
         <h2 className="text-xl font-semibold tracking-tight">{t('config.title')}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('config.description')}</p>
       </header>
+
+      <section className="rounded-2xl border border-border bg-surface p-5">
+        <div className="mb-4">
+          <h3 className="text-sm font-semibold">{t('config.theme')}</h3>
+          <p className="mt-0.5 text-xs text-muted-foreground">{t('config.themeDescription')}</p>
+        </div>
+        <div className="flex gap-2">
+          {THEMES.map((option) => {
+            const Icon = option.icon;
+            const selected = theme === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => onThemeChange(option.value)}
+                aria-pressed={selected}
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                  selected
+                    ? 'border-primary bg-primary/15 text-foreground'
+                    : 'border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground'
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {t(`config.${option.labelKey}`)}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="rounded-2xl border border-border bg-surface p-5">
         <div className="mb-4">
@@ -230,7 +268,9 @@ export function ConfigPage({
           <p className="mt-0.5 text-xs text-muted-foreground">{t('config.versionDescription')}</p>
         </div>
         <p className="text-sm text-foreground">
-          {appVersion === null ? t('config.versionUnavailable') : t('config.versionValue', { version: appVersion })}
+          {appVersion === null
+            ? t('config.versionUnavailable')
+            : t('config.versionValue', { version: appVersion })}
         </p>
       </section>
 

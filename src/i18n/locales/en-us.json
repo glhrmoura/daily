@@ -39,11 +39,11 @@
     "cancel": "Cancel",
     "save": "Save",
     "colorDefault": "Default",
-    "colorPurple": "Purple",
+    "colorBlue": "Blue",
     "colorLilac": "Lilac",
     "colorGreen": "Green",
     "colorCoral": "Coral",
-    "colorBlue": "Blue",
+    "colorIndigo": "Indigo",
     "colorYellow": "Yellow"
   },
   "common": {
@@ -67,6 +67,10 @@
   "config": {
     "title": "Settings",
     "description": "Customize Daily's appearance.",
+    "theme": "Theme",
+    "themeDescription": "Choose between dark and light mode.",
+    "themeDark": "Dark",
+    "themeLight": "Light",
     "primaryColor": "Primary color",
     "primaryColorDescription": "Choose the app's accent color.",
     "language": "Language",

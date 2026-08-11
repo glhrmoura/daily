@@ -6,10 +6,10 @@ import {
   useRouter,
   useRouterState,
 } from '@tanstack/react-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { InstallBanner } from '@/components/InstallBanner';
 import { Toaster } from '@/components/ui/sonner';
-import { applyPrimaryColor, loadSettings } from '@/lib/settings';
+import { applyPrimaryColor, applyTheme, loadSettings, type AppTheme } from '@/lib/settings';
 
 function NotFoundComponent() {
   return (
@@ -74,11 +74,33 @@ export const Route = createRootRoute({
   errorComponent: ErrorComponent,
 });
 
-function RootComponent() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+function useDocumentTheme(): AppTheme {
+  const [theme, setTheme] = useState<AppTheme>(() =>
+    document.documentElement.classList.contains('light') ? 'light' : 'dark',
+  );
 
   useEffect(() => {
-    applyPrimaryColor(loadSettings().primary);
+    const root = document.documentElement;
+    const sync = () => {
+      setTheme(root.classList.contains('light') ? 'light' : 'dark');
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => observer.disconnect();
+  }, []);
+
+  return theme;
+}
+
+function RootComponent() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const theme = useDocumentTheme();
+
+  useEffect(() => {
+    const settings = loadSettings();
+    applyPrimaryColor(settings.primary);
+    applyTheme(settings.theme);
 
     const bootScreens = [
       document.getElementById('app-splash'),
@@ -108,7 +130,7 @@ function RootComponent() {
     <>
       <InstallBanner />
       <Outlet />
-      <Toaster position="top-right" theme="dark" richColors closeButton />
+      <Toaster position="top-right" theme={theme} richColors closeButton />
     </>
   );
 }

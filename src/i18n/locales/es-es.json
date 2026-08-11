@@ -39,11 +39,11 @@
     "cancel": "Cancelar",
     "save": "Guardar",
     "colorDefault": "Predeterminado",
-    "colorPurple": "Morado",
+    "colorBlue": "Azul",
     "colorLilac": "Lila",
     "colorGreen": "Verde",
     "colorCoral": "Coral",
-    "colorBlue": "Azul",
+    "colorIndigo": "Índigo",
     "colorYellow": "Amarillo"
   },
   "common": {
@@ -67,6 +67,10 @@
   "config": {
     "title": "Configuración",
     "description": "Personaliza la apariencia de Daily.",
+    "theme": "Tema",
+    "themeDescription": "Elige entre modo oscuro y claro.",
+    "themeDark": "Oscuro",
+    "themeLight": "Claro",
     "primaryColor": "Color principal",
     "primaryColorDescription": "Elige el color de acento de la app.",
     "language": "Idioma",

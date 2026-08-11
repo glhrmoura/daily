@@ -9,7 +9,7 @@ export const Route = createFileRoute('/config')({
 });
 
 function ConfigPage() {
-  const { settings, setPrimary, setLanguage } = useSettings();
+  const { settings, setPrimary, setLanguage, setTheme } = useSettings();
   const { getStore, replaceStore } = useTasks();
 
   return (
@@ -18,8 +18,10 @@ function ConfigPage() {
       <ConfigSettings
         primary={settings.primary}
         language={settings.language}
+        theme={settings.theme}
         onPrimaryChange={setPrimary}
         onLanguageChange={setLanguage}
+        onThemeChange={setTheme}
         getStore={getStore}
         onImportStore={replaceStore}
       />

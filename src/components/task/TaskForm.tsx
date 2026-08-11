@@ -10,15 +10,15 @@ type Props = {
   onSave: (data: Omit<Task, 'id' | 'checked'>, id?: string) => void;
 };
 
-const COLOR_VALUES = ['', '#9a4fec', '#a874ed', '#90b070', '#d06070', '#6060d0', '#f0c040'] as const;
+const COLOR_VALUES = ['', '#0084fc', '#a874ed', '#90b070', '#d06070', '#6060d0', '#f0c040'] as const;
 
 const COLOR_KEYS = [
   'colorDefault',
-  'colorPurple',
+  'colorBlue',
   'colorLilac',
   'colorGreen',
   'colorCoral',
-  'colorBlue',
+  'colorIndigo',
   'colorYellow',
 ] as const;
 

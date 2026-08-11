@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta
@@ -15,7 +15,30 @@
 
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" href="/icons/icon-192x192.png" />
-    <meta name="theme-color" content="#9a4fec" />
+    <meta name="theme-color" content="#1a191b" />
+    <script>
+      (function () {
+        try {
+          var theme = 'dark';
+          var raw = localStorage.getItem('daily_settings_v1');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && (parsed.theme === 'light' || parsed.theme === 'dark')) {
+              theme = parsed.theme;
+            }
+          }
+          document.documentElement.classList.remove('light', 'dark');
+          document.documentElement.classList.add(theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'light' ? '#f4f5f7' : '#1a191b');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Daily" />
@@ -86,6 +109,10 @@
         margin: 0;
         background-color: #1a191b;
       }
+      html.light,
+      html.light body {
+        background-color: #f4f5f7;
+      }
       #app-splash {
         position: fixed;
         inset: 0;
@@ -95,6 +122,9 @@
         justify-content: center;
         background-color: #1a191b;
         transition: opacity 180ms ease;
+      }
+      html.light #app-splash {
+        background-color: #f4f5f7;
       }
       @media (max-width: 768px) {
         #app-splash {
@@ -117,6 +147,9 @@
         z-index: 9999;
         background-color: #1a191b;
         transition: opacity 220ms ease;
+      }
+      html.light #app-skeleton {
+        background-color: #f4f5f7;
       }
       @media (min-width: 769px) {
         #app-skeleton {
@@ -141,6 +174,10 @@
         border-bottom: 1px solid rgb(255 255 255 / 12%);
         background: rgb(26 25 27 / 95%);
         padding: 1rem;
+      }
+      html.light #app-skeleton .bar {
+        border-bottom-color: rgb(0 0 0 / 10%);
+        background: rgb(244 245 247 / 95%);
       }
       #app-skeleton .bar-inner {
         max-width: 42rem;
@@ -168,7 +205,7 @@
       }
       #app-skeleton .bone {
         border-radius: 0.75rem;
-        background: rgb(154 79 236 / 8%);
+        background: rgb(0 132 252 / 12%);
         animation: soft-pulse 1.8s ease-in-out infinite;
       }
       @keyframes soft-pulse {
