@@ -12,9 +12,7 @@ export function Header() {
       <div className="container mx-auto max-w-2xl px-4 py-4">
         <div className="flex items-center justify-between gap-3">
           <Link to="/home" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg">
-              <img src="/logo.png" alt={t('app.name')} className="h-full w-full object-cover" />
-            </div>
+            <img src="/logo.png" alt={t('app.name')} className="h-10 w-10 shrink-0" />
             <div>
               <h1 className="text-xl font-bold text-foreground">{t('app.name')}</h1>
               <p className="text-xs text-muted-foreground">{t('app.tagline')}</p>

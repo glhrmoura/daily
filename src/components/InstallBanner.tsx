@@ -86,9 +86,7 @@ export function InstallBanner() {
     <div className="fixed bottom-4 left-4 right-4 z-100 rounded-lg border border-border bg-background p-4 shadow-lg">
       <div className="flex items-center justify-between">
         <div className="flex flex-1 items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg">
-            <img src="/logo.png" alt={t('app.name')} className="h-full w-full object-cover" />
-          </div>
+          <img src="/logo.png" alt={t('app.name')} className="h-10 w-10 shrink-0" />
           <div className="flex-1">
             <h3 className="font-semibold text-foreground">{t('install.title')}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{t('install.description')}</p>
