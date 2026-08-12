@@ -157,7 +157,7 @@ export function ConfigPage({
                 type="button"
                 onClick={() => onThemeChange(option.value)}
                 aria-pressed={selected}
-                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-medium transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-md border px-4 py-2.5 text-sm font-medium transition ${
                   selected
                     ? 'border-primary bg-primary/15 text-foreground'
                     : 'border-border bg-background text-muted-foreground hover:border-border-strong hover:text-foreground'
@@ -182,7 +182,7 @@ export function ConfigPage({
         >
           <SelectTrigger
             aria-label={t('config.language')}
-            className="h-12 w-auto min-w-48 rounded-xl border-border bg-background px-5"
+            className="h-12 w-auto min-w-48 rounded-md border-border bg-background px-5"
           >
             <SelectValue />
           </SelectTrigger>
@@ -254,7 +254,7 @@ export function ConfigPage({
             </div>
             <button
               type="button"
-              className="rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
+              className="rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground"
             >
               {t('config.exampleButton')}
             </button>

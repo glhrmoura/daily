@@ -109,7 +109,7 @@ export function BackupPasswordDialog({
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 whitespace-nowrap rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium transition hover:border-border-strong"
+              className="flex-1 whitespace-nowrap rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium transition hover:border-border-strong"
             >
               {t('common.cancel')}
             </button>
@@ -117,7 +117,7 @@ export function BackupPasswordDialog({
               type="button"
               onClick={handleSubmit}
               disabled={!canSubmitEncrypted}
-              className="flex-1 whitespace-nowrap rounded-xl bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:brightness-110 disabled:pointer-events-none disabled:opacity-50"
+              className="flex-1 whitespace-nowrap rounded-md bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition hover:brightness-110 disabled:pointer-events-none disabled:opacity-50"
             >
               {mode === 'export' ? t('config.exportEncrypted') : t('config.unlockImport')}
             </button>
@@ -126,7 +126,7 @@ export function BackupPasswordDialog({
             <button
               type="button"
               onClick={onExportPlain}
-              className="w-full whitespace-nowrap rounded-xl border border-border bg-background px-4 py-2.5 text-sm font-medium transition hover:border-border-strong"
+              className="w-full whitespace-nowrap rounded-md border border-border bg-background px-4 py-2.5 text-sm font-medium transition hover:border-border-strong"
             >
               {t('config.exportPlain')}
             </button>
