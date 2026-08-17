@@ -35,6 +35,19 @@
   --color-morning: var(--morning);
   --color-afternoon: var(--afternoon);
   --color-night: var(--night);
+  --animate-check-pop: check-pop 160ms ease-out;
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0.4);
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 :root,

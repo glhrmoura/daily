@@ -37,7 +37,7 @@ export function TaskCard({ task, onToggle, onEdit, onDelete }: Props) {
           : t('common.markDone', { name: task.name })
       }
       className={cn(
-        'group relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300',
+        'group relative flex w-full cursor-pointer items-center gap-4 rounded-2xl border p-4 text-left',
         checked
           ? 'border-primary/50 bg-primary/5'
           : 'border-border bg-card hover:border-border-strong',
@@ -46,25 +46,19 @@ export function TaskCard({ task, onToggle, onEdit, onDelete }: Props) {
     >
       <div
         className={cn(
-          'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border transition-all duration-300',
+          'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border',
           checked
             ? 'border-primary bg-primary text-primary-foreground'
             : 'border-border-strong bg-surface text-transparent group-hover:border-primary/60',
         )}
       >
-        <Check
-          className={cn(
-            'h-4 w-4 transition-all duration-300',
-            checked ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
-          )}
-          strokeWidth={3}
-        />
+        {checked && <Check className="h-4 w-4 animate-check-pop" strokeWidth={3} />}
       </div>
 
       <div className="min-w-0 flex-1">
         <div
           className={cn(
-            'truncate font-medium transition-all',
+            'truncate font-medium',
             checked && 'text-muted-foreground line-through',
           )}
         >
