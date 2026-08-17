@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
 
 const pkgPath = path.join(process.cwd(), 'package.json');
 const swPath = path.join(process.cwd(), 'public', 'sw.js');
@@ -28,15 +27,6 @@ try {
   fs.writeFileSync(swPath, updatedSw, 'utf8');
 
   console.log(`Version ${current} → ${newVersion}`);
-
-  execSync('git add package.json public/sw.js');
-  if (fs.existsSync(path.join(process.cwd(), 'yarn.lock'))) {
-    execSync('git add yarn.lock');
-  }
-  if (fs.existsSync(path.join(process.cwd(), 'package-lock.json'))) {
-    execSync('git add package-lock.json');
-  }
-  execSync(`git commit -m "chore: bump version to ${newVersion}"`);
 } catch (error) {
   console.error('Failed to bump version:', error.message);
   process.exit(1);

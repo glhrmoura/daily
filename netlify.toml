@@ -1,0 +1,9 @@
+[build]
+  command = "yarn build"
+  publish = "dist"
+  ignore = "exit 1"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
