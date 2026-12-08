@@ -66,10 +66,34 @@ function setRootProperty(name: string, value: string | null) {
   if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
 }
 
+const LIGHT_FOREGROUND = '#ffffff';
+const DARK_FOREGROUND = '#1a191b';
+
+function relativeLuminance(hex: string) {
+  const value = hex.replace('#', '');
+  const channels = [0, 2, 4].map((start) => {
+    const channel = parseInt(value.slice(start, start + 2), 16) / 255;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(a: string, b: string) {
+  const [light, dark] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+export function getPrimaryForeground(primary: string) {
+  return contrastRatio(primary, LIGHT_FOREGROUND) >= contrastRatio(primary, DARK_FOREGROUND)
+    ? LIGHT_FOREGROUND
+    : DARK_FOREGROUND;
+}
+
 export function applyPrimaryColor(primary: string) {
   const isDefault = primary === DEFAULT_PRIMARY;
   setRootProperty('--primary', isDefault ? null : primary);
   setRootProperty('--ring', isDefault ? null : `${primary}66`);
+  setRootProperty('--primary-foreground', isDefault ? null : getPrimaryForeground(primary));
 }
 
 export function applyTheme(theme: AppTheme) {
