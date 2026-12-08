@@ -1,0 +1,11 @@
+# Daily
+
+> Daily is a free web app for a recurring daily checklist: tasks stay from one day to the next and are unchecked automatically every morning so they can be done again.
+
+Daily works as a Progressive Web App in Portuguese, English and Spanish. Tasks are grouped by morning, afternoon and night, everything is stored only in the browser, and items left unfinished at the end of a day are kept in a report.
+
+## Pages
+
+- [Today](https://glhrmoura-daily.netlify.app/home): today's tasks by period, with progress, and buttons to add, edit, delete and check tasks
+- [Unfinished](https://glhrmoura-daily.netlify.app/report): the history of tasks left pending each day
+- [Settings](https://glhrmoura-daily.netlify.app/config): theme, language, accent color, backup import and export, and app version
