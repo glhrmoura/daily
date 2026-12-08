@@ -1,7 +1,7 @@
 {
   "name": "daily",
   "private": true,
-  "version": "0.1.42",
+  "version": "0.1.43",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -13,7 +13,6 @@
     "deploy": "node scripts/deploy.js"
   },
   "dependencies": {
-    "@fontsource-variable/lexend": "^5.3.1",
     "@noble/ciphers": "^2.2.0",
     "@noble/hashes": "^2.2.0",
     "@radix-ui/react-select": "^2.2.6",
