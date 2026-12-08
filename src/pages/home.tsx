@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, ListChecks, Moon, Plus, Sun, Sunrise } from 'lucide-react';
 import { useTasks } from '@/hooks/use-tasks';
@@ -15,6 +15,21 @@ export const Route = createFileRoute('/home')({
 
 function sortByName(a: Task, b: Task) {
   return a.name.localeCompare(b.name);
+}
+
+const subscribeNoop = () => () => undefined;
+
+function useTodayLabel(language: string) {
+  return useSyncExternalStore(
+    subscribeNoop,
+    () =>
+      new Date().toLocaleDateString(language, {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+      }),
+    () => '',
+  );
 }
 
 function HomePage() {
@@ -38,11 +53,7 @@ function HomePage() {
   const done = tasks.filter((m) => m.checked).length;
   const progress = total === 0 ? 0 : Math.round((done / total) * 100);
 
-  const today = new Date().toLocaleDateString(i18n.language, {
-    weekday: 'long',
-    day: '2-digit',
-    month: 'long',
-  });
+  const today = useTodayLabel(i18n.language);
 
   const openNew = () => {
     setEditing(null);
@@ -72,7 +83,7 @@ function HomePage() {
         }`}
       >
         <header>
-          <div className="flex items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground">
+          <div className="flex h-4 items-center gap-2 text-xs font-medium tracking-wide text-muted-foreground">
             <CalendarDays className="h-3.5 w-3.5" />
             <span className="uppercase text-[11px]">{today}</span>
           </div>

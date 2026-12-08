@@ -75,9 +75,7 @@ export const Route = createRootRoute({
 });
 
 function useDocumentTheme(): AppTheme {
-  const [theme, setTheme] = useState<AppTheme>(() =>
-    document.documentElement.classList.contains('light') ? 'light' : 'dark',
-  );
+  const [theme, setTheme] = useState<AppTheme>('dark');
 
   useEffect(() => {
     const root = document.documentElement;
@@ -101,6 +99,7 @@ function RootComponent() {
     const settings = loadSettings();
     applyPrimaryColor(settings.primary);
     applyTheme(settings.theme);
+    document.documentElement.classList.remove('app-pending');
 
     const bootScreens = [
       document.getElementById('app-splash'),
@@ -129,7 +128,9 @@ function RootComponent() {
   return (
     <>
       <InstallBanner />
-      <Outlet />
+      <main>
+        <Outlet />
+      </main>
       <Toaster position="top-right" theme={theme} richColors closeButton />
     </>
   );

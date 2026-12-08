@@ -3,11 +3,17 @@ import type { DayMissedReport, Task } from '@/types/task';
 import type { DailyStore } from '@/lib/storage';
 import { loadDailyStore, resetChecksIfNewDay, saveDailyStore } from '@/lib/storage';
 
+function initialStore(): DailyStore {
+  if (typeof window === 'undefined') return { tasks: [], lastReset: '', missed: [] };
+  return loadDailyStore();
+}
+
 export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [missed, setMissed] = useState<DayMissedReport[]>([]);
-  const [lastReset, setLastReset] = useState('');
-  const [hydrated, setHydrated] = useState(false);
+  const [initial] = useState(initialStore);
+  const [tasks, setTasks] = useState<Task[]>(initial.tasks);
+  const [missed, setMissed] = useState<DayMissedReport[]>(initial.missed);
+  const [lastReset, setLastReset] = useState(initial.lastReset);
+  const hydrated = true;
   const tasksRef = useRef(tasks);
   const lastResetRef = useRef(lastReset);
   const missedRef = useRef(missed);
@@ -15,14 +21,6 @@ export function useTasks() {
   tasksRef.current = tasks;
   lastResetRef.current = lastReset;
   missedRef.current = missed;
-
-  useEffect(() => {
-    const store = loadDailyStore();
-    setTasks(store.tasks);
-    setMissed(store.missed);
-    setLastReset(store.lastReset);
-    setHydrated(true);
-  }, []);
 
   useEffect(() => {
     if (!hydrated || !lastReset) return;

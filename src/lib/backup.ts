@@ -1,6 +1,5 @@
 import type { DayMissedReport, MissedItem, Period, Task } from '@/types/task';
 import type { DailyStore } from '@/lib/storage';
-import { decryptText, encryptText } from '@/lib/backup-crypto';
 
 const PERIODS = new Set<Period>(['morning', 'afternoon', 'night']);
 const SUPPORTED_VERSION = 1;
@@ -61,6 +60,7 @@ export function downloadBackup(backup: DailyBackup) {
 }
 
 export async function downloadEncryptedBackup(backup: DailyBackup, password: string) {
+  const { encryptText } = await import('@/lib/backup-crypto');
   const encrypted = await encryptText(JSON.stringify(backup), password);
   const envelope: EncryptedBackupEnvelope = {
     version: SUPPORTED_VERSION,
@@ -252,6 +252,7 @@ export async function decryptBackupEnvelope(
   envelope: EncryptedBackupEnvelope,
   password: string,
 ): Promise<DailyStore> {
+  const { decryptText } = await import('@/lib/backup-crypto');
   const plain = await decryptText(password, envelope.salt, envelope.iv, envelope.ciphertext);
   return parseBackup(plain);
 }

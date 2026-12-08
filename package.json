@@ -1,18 +1,19 @@
 {
   "name": "daily",
   "private": true,
-  "version": "0.1.40",
+  "version": "0.1.41",
   "sideEffects": false,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "deploy": "node scripts/deploy.js"
   },
   "dependencies": {
+    "@fontsource-variable/lexend": "^5.3.1",
     "@noble/ciphers": "^2.2.0",
     "@noble/hashes": "^2.2.0",
     "@radix-ui/react-select": "^2.2.6",

@@ -1,6 +1,7 @@
 const SETTINGS_KEY = 'daily_settings_v1';
 
-export const DEFAULT_PRIMARY = '#0084fc';
+export const DEFAULT_PRIMARY = '#0073e2';
+const LEGACY_DEFAULT_PRIMARY = '#0084fc';
 export const DEFAULT_LANGUAGE = 'pt-BR';
 export const DEFAULT_THEME = 'dark';
 
@@ -39,7 +40,9 @@ export function loadSettings(): AppSettings {
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
     const primary =
       typeof parsed.primary === 'string' && /^#[0-9a-fA-F]{6}$/.test(parsed.primary)
-        ? parsed.primary
+        ? parsed.primary.toLowerCase() === LEGACY_DEFAULT_PRIMARY
+          ? DEFAULT_PRIMARY
+          : parsed.primary
         : DEFAULT_PRIMARY;
     const language = isLanguage(parsed.language) ? parsed.language : DEFAULT_LANGUAGE;
     const theme = isTheme(parsed.theme) ? parsed.theme : DEFAULT_THEME;

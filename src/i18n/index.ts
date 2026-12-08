@@ -23,6 +23,6 @@ void i18n.use(initReactI18next).init({
   },
 });
 
-document.documentElement.lang = initialLanguage;
+if (typeof document !== 'undefined') document.documentElement.lang = initialLanguage;
 
 export default i18n;
