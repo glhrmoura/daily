@@ -35,6 +35,41 @@ const inlineCss = (): Plugin => ({
         );
       }
 
+      const boot = Object.values(bundle).find(
+        (item) => item.type === 'chunk' && item.facadeModuleId?.endsWith('/src/boot.tsx'),
+      );
+      if (boot && boot.type === 'chunk') {
+        const present = new Set(
+          [...result.matchAll(/href="\/(assets\/[^"]+\.js)"/g)].map((match) => match[1]),
+        );
+        const links = [...boot.imports, boot.fileName]
+          .filter((fileName) => !present.has(fileName))
+          .map((fileName) => `<link rel="modulepreload" crossorigin href="/${fileName}">`)
+          .join('\n    ');
+        result = result.replace('</head>', `  ${links}\n  </head>`);
+      }
+
+      const preloaded = new Set(
+        [...result.matchAll(/href="\/(assets\/[^"]+\.js)"/g)].map((match) => match[1]),
+      );
+      const routeChunks: Record<string, string[]> = {};
+      for (const page of PAGES) {
+        const chunk = Object.values(bundle).find(
+          (item) =>
+            item.type === 'chunk' &&
+            item.isDynamicEntry &&
+            item.facadeModuleId?.includes(`/src/pages${page}.tsx`),
+        );
+        if (!chunk || chunk.type !== 'chunk') continue;
+        routeChunks[page] = [...chunk.imports, chunk.fileName]
+          .filter((fileName) => !preloaded.has(fileName))
+          .map((fileName) => `/${fileName}`);
+      }
+      result = result.replace(
+        '</head>',
+        `  <script>for(const href of ${JSON.stringify(routeChunks)}[location.pathname.replace(/\\/$/,'')||'/home']||[]){const link=document.createElement('link');link.rel='modulepreload';link.crossOrigin='';link.href=href;document.head.append(link)}</script>\n  </head>`,
+      );
+
       result = result.replace(
         /<script type="module" crossorigin src="(\/assets\/index-[^"]+\.js)"><\/script>/,
         (_tag, src: string) =>
@@ -72,7 +107,7 @@ export default defineConfig({
   plugins: [
     tanstackRouter({
       target: 'react',
-      autoCodeSplitting: false,
+      autoCodeSplitting: true,
       routesDirectory: './src/pages',
       generatedRouteTree: './src/routes/route-tree.gen.ts',
     }),
