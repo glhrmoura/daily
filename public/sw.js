@@ -1,13 +1,7 @@
 const APP_VERSION = '0.1.40';
 const CACHE_NAME = `dailyapp-v${APP_VERSION}`;
 
-const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/offline.html',
-  'https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap',
-];
+const PRECACHE_URLS = ['/index.html', '/home', '/report', '/config', '/manifest.json', '/offline.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -58,11 +52,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (
-    url.origin !== location.origin &&
-    !url.hostname.includes('fonts.googleapis.com') &&
-    !url.hostname.includes('fonts.gstatic.com')
-  ) {
+  if (url.origin !== location.origin) {
     return;
   }
 
@@ -70,22 +60,25 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then(async (networkResponse) => {
+          if (networkResponse.type === 'opaqueredirect') {
+            return networkResponse;
+          }
+
           if (networkResponse.ok) {
-            putInCache('/index.html', networkResponse.clone());
-            putInCache('/', networkResponse.clone());
+            putInCache(url.pathname, networkResponse.clone());
             return networkResponse;
           }
 
           return (
+            (await caches.match(url.pathname)) ||
             (await caches.match('/index.html')) ||
-            (await caches.match('/')) ||
             networkResponse
           );
         })
         .catch(async () => {
           return (
+            (await caches.match(url.pathname)) ||
             (await caches.match('/index.html')) ||
-            (await caches.match('/')) ||
             (await caches.match('/offline.html')) ||
             Response.error()
           );
