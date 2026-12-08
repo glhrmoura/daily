@@ -202,11 +202,11 @@ export function ConfigPage({
           <p className="mt-0.5 text-xs text-muted-foreground">{t('config.backupDescription')}</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="outline" onClick={handleImportClick}>
+          <Button type="button" variant="outline" className="min-w-32" onClick={handleImportClick}>
             <Upload />
             {t('config.import')}
           </Button>
-          <Button type="button" variant="outline" onClick={() => setExportOpen(true)}>
+          <Button type="button" variant="outline" className="min-w-32" onClick={() => setExportOpen(true)}>
             <Download />
             {t('config.export')}
           </Button>
