@@ -1,4 +1,4 @@
-const APP_VERSION = '0.1.44';
+const APP_VERSION = '0.1.45';
 const CACHE_NAME = `dailyapp-v${APP_VERSION}`;
 
 const PRECACHE_URLS = ['/index.html', '/home', '/report', '/config', '/manifest.json', '/offline.html'];

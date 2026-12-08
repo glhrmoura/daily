@@ -57,20 +57,29 @@ export function saveSettings(settings: AppSettings) {
   localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
 }
 
+function setRootProperty(name: string, value: string | null) {
+  const style = document.documentElement.style;
+  if (value === null) {
+    if (style.getPropertyValue(name)) style.removeProperty(name);
+    return;
+  }
+  if (style.getPropertyValue(name) !== value) style.setProperty(name, value);
+}
+
 export function applyPrimaryColor(primary: string) {
-  const root = document.documentElement;
-  root.style.setProperty('--primary', primary);
-  root.style.setProperty('--ring', `${primary}66`);
+  const isDefault = primary === DEFAULT_PRIMARY;
+  setRootProperty('--primary', isDefault ? null : primary);
+  setRootProperty('--ring', isDefault ? null : `${primary}66`);
 }
 
 export function applyTheme(theme: AppTheme) {
   const root = document.documentElement;
-  root.classList.remove('light', 'dark');
-  root.classList.add(theme);
-  root.style.colorScheme = theme;
+  const other = theme === 'dark' ? 'light' : 'dark';
+  if (root.classList.contains(other)) root.classList.remove(other);
+  if (!root.classList.contains(theme)) root.classList.add(theme);
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) {
+  if (meta && meta.getAttribute('content') !== THEME_COLORS[theme]) {
     meta.setAttribute('content', THEME_COLORS[theme]);
   }
 }

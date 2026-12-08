@@ -101,6 +101,7 @@
 
 :root,
 .dark {
+  color-scheme: dark;
   --radius: 0.625rem;
   --background: #1a191b;
   --foreground: #f5f3f7;
@@ -129,6 +130,7 @@
 }
 
 .light {
+  color-scheme: light;
   --radius: 0.625rem;
   --background: #f4f5f7;
   --foreground: #1a191b;
