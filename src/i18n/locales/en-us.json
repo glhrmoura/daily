@@ -113,6 +113,7 @@
   "install": {
     "title": "Install Daily",
     "description": "Install the app for quick access to your routine",
-    "action": "Install"
+    "action": "Install",
+    "dismiss": "Dismiss"
   }
 }

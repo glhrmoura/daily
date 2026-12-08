@@ -41,10 +41,28 @@ export function InstallBanner() {
   useEffect(() => {
     if (isStandalone() || wasDismissed()) return;
 
+    let engaged = false;
+    let pending = false;
+    let engageTimer = 0;
+    const interactionEvents = ['click', 'keydown', 'scroll'] as const;
+
+    const handleInteraction = () => {
+      for (const type of interactionEvents) window.removeEventListener(type, handleInteraction);
+      engageTimer = window.setTimeout(() => {
+        engaged = true;
+        if (pending) setShowInstallPrompt(true);
+      }, 2000);
+    };
+
+    for (const type of interactionEvents) {
+      window.addEventListener(type, handleInteraction, { passive: true });
+    }
+
     const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
       setDeferredPrompt(e as BeforeInstallPromptEvent);
-      setShowInstallPrompt(true);
+      pending = true;
+      if (engaged) setShowInstallPrompt(true);
     };
 
     const handleAppInstalled = () => {
@@ -59,6 +77,8 @@ export function InstallBanner() {
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
+      for (const type of interactionEvents) window.removeEventListener(type, handleInteraction);
+      window.clearTimeout(engageTimer);
     };
   }, []);
 
@@ -86,7 +106,7 @@ export function InstallBanner() {
     <div className="fixed bottom-4 left-4 right-4 z-100 rounded-lg border border-border bg-background p-4 shadow-lg">
       <div className="flex items-center justify-between">
         <div className="flex flex-1 items-center gap-3">
-          <img src="/logo.png" alt={t('app.name')} className="h-10 w-10 shrink-0" />
+          <img src="/logo-80.png" alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
           <div className="flex-1">
             <h3 className="font-semibold text-foreground">{t('install.title')}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{t('install.description')}</p>
@@ -96,7 +116,13 @@ export function InstallBanner() {
           <Button onClick={handleInstallClick} size="sm">
             {t('install.action')}
           </Button>
-          <Button variant="ghost" size="sm" onClick={handleDismiss} className="h-8 w-8 p-0">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={handleDismiss}
+            aria-label={t('install.dismiss')}
+            className="h-8 w-8 p-0"
+          >
             <X className="h-4 w-4" />
           </Button>
         </div>

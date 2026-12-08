@@ -113,6 +113,7 @@
   "install": {
     "title": "Instalar Daily",
     "description": "Instala la app para acceder rápido a tu rutina",
-    "action": "Instalar"
+    "action": "Instalar",
+    "dismiss": "Cerrar"
   }
 }
