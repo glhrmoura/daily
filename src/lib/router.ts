@@ -6,6 +6,7 @@ export function createAppRouter(history?: RouterHistory) {
     routeTree,
     history,
     scrollRestoration: true,
+    defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
   });
 }

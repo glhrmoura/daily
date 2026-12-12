@@ -4,6 +4,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { I18nextProvider } from 'react-i18next';
 
 import i18n from '@/i18n';
+import { preloadOtherRoutes } from '@/lib/preload-routes';
 import { createAppRouter } from '@/lib/router';
 
 export function boot() {
@@ -41,9 +42,11 @@ export function boot() {
     void router.load().then(() => {
       setTimeout(() => {
         hydrateRoot(container, app, { onRecoverableError: () => undefined });
+        preloadOtherRoutes();
       });
     });
   } else {
     createRoot(container).render(app);
+    preloadOtherRoutes();
   }
 }

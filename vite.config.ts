@@ -67,7 +67,7 @@ const inlineCss = (): Plugin => ({
       }
       result = result.replace(
         '</head>',
-        `  <script>for(const href of ${JSON.stringify(routeChunks)}[location.pathname.replace(/\\/$/,'')||'/home']||[]){const link=document.createElement('link');link.rel='modulepreload';link.crossOrigin='';link.href=href;document.head.append(link)}</script>\n  </head>`,
+        `  <script>window.__routeChunks=${JSON.stringify(routeChunks)};for(const href of window.__routeChunks[location.pathname.replace(/\\/$/,'')||'/home']||[]){const link=document.createElement('link');link.rel='modulepreload';link.crossOrigin='';link.href=href;document.head.append(link)}</script>\n  </head>`,
       );
 
       result = result.replace(
